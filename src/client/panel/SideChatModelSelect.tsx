@@ -8,15 +8,14 @@ import {
   type FocusEvent,
   type KeyboardEvent,
 } from 'react'
-import type { ModelProviderGroup } from '@deepseek-ai/dsh-api-remotes/client'
-import type { ModelDirectory } from '@deepseek-ai/dsh-client-ui-model-selection/client'
+import type { ModelDirectory, ModelDirectoryState } from '@deepseek-ai/dsh-client-ui-model-selection/client'
 import {
   IconCheckOutlineRegular as IconCheckOutline16,
   IconChevronDownOutlineRegular as IconChevronDownOutline14,
   IconChevronRightOutlineRegular as IconChevronRightOutline14,
   IconWarningOutlineRegular as IconWarningOutline16,
   Toast,
-} from '@deepseek-ai/dsh-client-ui-primitives'
+} from '@deepseek-ai/dsh-client-ui-primitives/client'
 import type { SideChatModelSelection } from '../../shared/contracts.js'
 import type { SideChatActionResult } from '../contracts.js'
 
@@ -73,6 +72,7 @@ const MODEL_MESSAGES: Readonly<Record<'en' | 'zh-CN', ModelMessages>> = {
   },
 }
 
+type ModelProviderGroup = ModelDirectoryState['groups'][number]
 type ModelCatalogModel = ModelProviderGroup['models'][number]
 
 interface ModelChoice {

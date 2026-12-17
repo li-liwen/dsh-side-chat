@@ -61,6 +61,7 @@ try {
   }
   const modules = new Map([
     ['@deepseek-ai/dsh-client-ui-primitives', { MarkdownText() {} }],
+    ['@deepseek-ai/dsh-client-ui-primitives/client', { MarkdownText() {} }],
     ['react', await import('react')],
     ['react/jsx-runtime', await import('react/jsx-runtime')],
   ])

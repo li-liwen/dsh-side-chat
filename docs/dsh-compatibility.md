@@ -1,6 +1,6 @@
 # DSH compatibility
 
-`package.json` is the source of truth for DSH compatibility. The unreleased source targets DSH `0.2.2-rc.5` and Cordis `4.1.0`. The published `@ahggg/dsh-side-chat@1.0.3` still targets DSH `0.2.1-rc.2`; see the [installation instructions](../README.md#install).
+`package.json` is the source of truth for DSH compatibility. The unreleased source targets DSH `0.3.0-rc.3` and Cordis `4.2.1`. The published `@ahggg/dsh-side-chat@1.0.4` targets DSH `0.2.2-rc.5`, and `1.0.3` targets `0.2.1-rc.2`; see the [installation instructions](../README.md#install).
 
 The DSH target is mirrored in `dshCompatibility.testedVersions`, DSH peer and development dependencies, and the DSH Store-compatible `dsh.compatibility` map. The [official compatibility gate](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.2-rc.5/packages/boot/app-boot/src/plugin-compatibility.ts) checks the DSH peer requirements when `engines.dsh` is absent. Updating Store metadata alone does not make a bundle compatible.
 
@@ -8,13 +8,14 @@ Clean-profile verification installs the declared train and probes the packed Hos
 
 The implementation uses these published APIs:
 
-- read-only Host `sessionQuery.observeSession` leases, `foldSurface`, `messageProjections`, and `deriveEventMessage` for a completed parent-context snapshot;
+- read-only Host `sessionQuery.observeSession` leases, `messageProjections`, and `deriveEventMessage` with `foldSurface` and `canonicalHeader` from `@deepseek-ai/dsh-session-store` for a completed parent-context snapshot and its model selection;
 - `llm.prepareCall`, cancellable provider streams, and `BlockAssembler` for direct text replies, without an Agent, tools, or a new Session;
 - Typert streaming RPCs with strict item codecs, invocation cancellation, and peer-owned temporary discussions;
 - Client Session Controller references (`retain`/`release`) to pin only the existing parent without changing the main view;
 - explicitly activated parent Conversation `chat` targets for selection anchors and completed-turn boundaries;
 - the DSH 0.2 Lexical input facade and atomic reference-edit coordinates;
 - Workspace navigation, `data-chat-*` DOM anchors and the `shell.overlay` slot;
+- Client UI primitives through their `/client` entry and the session model directory's published catalog types;
 - Typert Remote mounting and lazy codec schemas.
 
 The current Client adapter lives in `src/client/dsh/`. Older Session snapshot shapes, old composer representations, and old draft-storage formats are not supported. `ChatSnapshot.legacy` is still used because it is DSH 0.2's published transcript projection, not because older DSH runtimes are supported.

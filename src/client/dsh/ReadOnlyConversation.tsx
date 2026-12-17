@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
-import { DisclosureRow, IconThinkOutlineRegular, MarkdownText } from '@deepseek-ai/dsh-client-ui-primitives'
+import { DisclosureRow, IconThinkOutlineRegular, MarkdownText } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import type { SideChatMessage, SideChatState } from '../../shared/contracts.js'
 import type { SideChatController } from '../side-chat-controller.js'
 import { SelectionQuote } from '../panel/SelectionQuote.js'

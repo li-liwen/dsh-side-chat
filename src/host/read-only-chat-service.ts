@@ -1,7 +1,8 @@
 import { randomUUID } from 'node:crypto'
 import type { Context } from '@deepseek-ai/cordis'
 import { BlockAssembler, createAssistantMessage, ReasoningEffortId, type ContentBlock, type RequestMessage } from '@deepseek-ai/dsh-llm'
-import { deriveEventMessage, foldRequestHeader, foldSurface, SessionId as dshSessionId, type SessionEvent, type SessionStore } from '@deepseek-ai/dsh-session'
+import { deriveEventMessage, SessionId as dshSessionId, type SessionEvent, type SessionStore } from '@deepseek-ai/dsh-session'
+import { canonicalHeader, foldSurface } from '@deepseek-ai/dsh-session-store'
 import type {} from '@deepseek-ai/dsh-session-query'
 import {
   SideChatId, type ChatRequest, type CreateSideChatRequest, type CreateSideChatValue,
@@ -111,7 +112,9 @@ export class ReadOnlySideChatService {
         })
         context = JSON.stringify({ parentConversation, selectedPassage: request.selectedText ?? null })
         if (context.length > MAX_CONTEXT_CHARS) return failure(error('context_too_large', 'The parent context is too large for Side Chat. No context was silently truncated.'))
-        const selected = request.modelSelection ?? foldRequestHeader(prefix)?.config
+        const headerEvent = [...prefix].reverse().find(event => event.type === 'request/header')
+        const selected = request.modelSelection
+          ?? (headerEvent === undefined ? undefined : canonicalHeader(headerEvent.data.header).config)
         if (selected === undefined) return failure(error('side_chat_model_failed', 'Choose a model before sending.'))
         model = await this.resolveModel(selected, readSignal)
       } finally {

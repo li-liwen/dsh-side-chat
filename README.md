@@ -8,12 +8,14 @@ Ask a focused follow-up about selected text without leaving your current convers
 
 ## Install
 
-> **Unreleased source:** This checkout targets DSH `0.2.2-rc.5`. To try it before release, use Node.js 24.9 or later and run `pnpm install --frozen-lockfile` and `pnpm build`, then install the local checkout from the DSH plugin manager. The published `1.0.3` package still targets `0.2.1-rc.2`.
+> **Unreleased source:** This checkout targets DSH `0.3.0-rc.3`. To try it before release, use Node.js 24.9 or later and run `pnpm install --frozen-lockfile` and `pnpm build`, then install the local checkout from the DSH plugin manager. The published `1.0.4` package targets `0.2.2-rc.5`, and `1.0.3` targets `0.2.1-rc.2`.
 
 Use a published Side Chat version that matches your DSH runtime:
 
 | Side Chat | DeepSeek Harness runtime |
 | --- | --- |
+| unreleased source | `0.3.0-rc.3` |
+| `@ahggg/dsh-side-chat@1.0.4` | `0.2.2-rc.5` |
 | `@ahggg/dsh-side-chat@1.0.3` | `0.2.1-rc.2` |
 | `@ahggg/dsh-side-chat@1.0.2` | `0.2.0-rc.2` |
 | `@ahggg/dsh-side-chat@1.0.1` | `0.2.0-rc.1` |

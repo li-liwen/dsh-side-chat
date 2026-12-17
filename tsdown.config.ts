@@ -5,7 +5,7 @@ import { defineConfig } from 'tsdown'
 
 const PLUGIN_ID = '@ahggg/dsh-side-chat'
 const CSS_PREFIX = '\0dsh-side-chat-css:'
-const EXTERNALS = ['@deepseek-ai/dsh-client-ui-primitives', 'react', 'react/jsx-runtime']
+const EXTERNALS = ['@deepseek-ai/dsh-client-ui-primitives/client', 'react', 'react/jsx-runtime']
 const ZOD_BUNDLE = {
   alwaysBundle: ['zod'],
   onlyBundle: ['zod'],

@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from 'react'
-import type { PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots'
+import type { PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
 import type { DshClientContext } from '../dsh/context.js'
 import { SessionId } from '../../shared/contracts.js'
 import { SIDE_CHAT_MESSAGES } from '../panel/messages.js'

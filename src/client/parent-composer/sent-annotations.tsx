@@ -1,5 +1,5 @@
 import type { UserTextNodeProps, UserTextRule } from '@deepseek-ai/dsh-client-ui-conversation/client'
-import { ReferenceChip } from '@deepseek-ai/dsh-client-ui-primitives'
+import { ReferenceChip } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import { SIDE_CHAT_MESSAGES } from '../panel/messages.js'
 import { SelectionQuote } from '../panel/SelectionQuote.js'
 import { readAnnotatedConversationPrefix, readAnnotationQuestionPrefix, type ConversationAnnotation } from './add-to-conversation.js'
